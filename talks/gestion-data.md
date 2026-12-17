@@ -10,7 +10,7 @@
 - Projet Iramat-apps: données, métadonnées, Git et logiciels [<https://iramat.github.io/iramat-apps/>]
 - Schéma général d'infrastructuration [https://iramat-apps.cnrs.fr/portal/html/lod/iramat_workflow_interactive.html]
 
-2. __ 10:00 - Etat des lieux du chantier CHIPS__
+2. __10:00 - Etat des lieux du chantier CHIPS__
 
 - Données existantes (publiques et non-publiques)
 - Dashboard [<https://iramat-apps.cnrs.fr/dash/>]
@@ -27,4 +27,4 @@
 
 3. __13:30 - Point sur politique de citation et de référencement des données__
    
-4. __13:30 - Discussion ouverte sur les pratiques internes au laboratoire concernant l'utilisation des données__
+4. __14:00 - Discussion ouverte sur les pratiques internes au laboratoire concernant l'utilisation des données__
