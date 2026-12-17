@@ -5,12 +5,12 @@
 
 ### Matin
 
-1. __Infrastructuration des données à l'IRAMAT__
+1. __9:30 - Infrastructuration des données à l'IRAMAT__
 
 - Projet Iramat-apps: données, métadonnées, Git et logiciels [<https://iramat.github.io/iramat-apps/>]
 - Schéma général d'infrastructuration [https://iramat-apps.cnrs.fr/portal/html/lod/iramat_workflow_interactive.html]
 
-2. __Etat des lieux du chantier CHIPS__
+2. __ 10:00 - Etat des lieux du chantier CHIPS__
 
 - Données existantes (publiques et non-publiques)
 - Dashboard [<https://iramat-apps.cnrs.fr/dash/>]
@@ -24,5 +24,7 @@
 
 ### Après-midi
 
-- Point sur politique de citation et de référencement des données
-- Discussion ouverte sur les pratiques internes au laboratoire concernant l'utilisation des données. 
+
+3. __13:30 - Point sur politique de citation et de référencement des données__
+   
+4. __13:30 - Discussion ouverte sur les pratiques internes au laboratoire concernant l'utilisation des données__
