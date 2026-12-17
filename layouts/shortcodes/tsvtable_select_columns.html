@@ -1,0 +1,112 @@
+
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+
+<div style="overflow-x:auto">
+  <table id="tsvtable-{{ .Ordinal }}" class="display" style="width:100%">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+(async function () {
+  const url = "{{ .Get 0 | relURL }}";
+  const tableId = "tsvtable-{{ .Ordinal }}";
+
+  // Optional second argument: comma-separated column names
+  const requestedColumns = "{{ if ge (len .Params) 2 }}{{ .Get 1 }}{{ end }}"
+    .split(",")
+    .map(c => c.trim())
+    .filter(c => c !== "");
+
+  const resp = await fetch(url);
+
+  if (!resp.ok) {
+    console.error("TSV fetch failed:", resp.status, resp.statusText, url);
+    document.getElementById(tableId).outerHTML =
+      `<p>Could not load TSV (${resp.status}).</p>`;
+    return;
+  }
+
+  const text = await resp.text();
+
+  // Preserve empty cells and remove BOM and final line breaks
+  const lines = text.replace(/^\uFEFF/, "")
+    .replace(/[\r\n]+$/, "")
+    .split(/\r?\n/);
+
+  if (!lines[0]) return;
+
+  const headers = lines[0].split("\t").map(h => h.trim());
+  const rows = lines.slice(1).map(l => l.split("\t"));
+
+  // Identify selected column indices
+  let selectedIndices;
+
+  if (requestedColumns.length > 0) {
+    const missingColumns = requestedColumns.filter(
+      c => !headers.includes(c)
+    );
+
+    if (missingColumns.length > 0) {
+      console.error("Unknown TSV columns:", missingColumns);
+      console.info("Available columns:", headers);
+
+      document.getElementById(tableId).outerHTML =
+        `<p>Unknown TSV columns: ${escapeHtml(missingColumns.join(", "))}</p>`;
+      return;
+    }
+
+    selectedIndices = requestedColumns.map(
+      c => headers.indexOf(c)
+    );
+  } else {
+    // No filter: select all columns
+    selectedIndices = headers.map((_, i) => i);
+  }
+
+  // Filter and reorder headers
+  const selectedHeaders = selectedIndices.map(i => headers[i]);
+
+  // Filter and normalize rows
+  const normalizedRows = rows.map(cols =>
+    selectedIndices.map(i => cols[i] ?? "")
+  );
+
+  const table = document.getElementById(tableId);
+
+  const thead = table.querySelector("thead");
+  thead.innerHTML = "<tr>" +
+    selectedHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join("") +
+    "</tr>";
+
+  const tbody = table.querySelector("tbody");
+  tbody.innerHTML = normalizedRows.map(cols =>
+    "<tr>" +
+    cols.map(c => `<td>${escapeHtml(c)}</td>`).join("") +
+    "</tr>"
+  ).join("");
+
+  const columns = selectedHeaders.map(() => ({
+    defaultContent: ""
+  }));
+
+  new DataTable("#" + tableId, {
+    paging: true,
+    searching: true,
+    fixedHeader: true,
+    columns
+  });
+
+  function escapeHtml(s) {
+    return String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+})();
+</script>

@@ -44,6 +44,7 @@ The dynamic datatable below describes the fields of the database tables:
 
 {{< tsvtable "data/pg_aliaseses_comments.tsv" >}}
 
+This table source is <a href = "https://github.com/iramat/chips/blob/hugo-files/static/data/pg_aliaseses_comments.tsv" target ="_blank">pg_aliaseses_comments.tsv</a>
 
 ## Data
 
@@ -53,13 +54,22 @@ Reference data:
 
 {{< tsvtable "data/ref_elements_en.tsv" >}}
 
+The table source is <a href = "https://github.com/iramat/chips/blob/hugo-files/static/data/ref_elements_en.tsv" target ="_blank">ref_elements_en.tsv</a>
+
 ### Analytical data
 
 Open datasets, accessible throught the API, are listed here:
 
-{{< tsvtable "data/urls_data.tsv" >}}
+{{< tsvtable_select_columns "data/urls_data.tsv" "dataset_num, dataset_name, url_data" >}}
 
-This dataset list is available [here](https://github.com/iramat/chips/blob/hugo-files/static/data/urls_data.tsv). Corresponding biblographic references are listed in the section: [references](#references)
+<br>
+
+All datasets, excepting <a href = "https://iramat-apps.cnrs.fr/api/ref_elements" target ="_blank">https://iramat-apps.cnrs.fr/api/ref_elements</a> are analytical datasets. The source of this datasets list is <a href = "https://github.com/iramat/chips/blob/hugo-files/static/data/urls_data.tsv" target ="_blank">urls_data.tsv</a>, and corresponding biblographic references are listed in the section [references](#references)
+
+Their description:
+
+{{< tsvtable_select_columns "data/urls_data.tsv" "dataset_name, description_txt" >}}
+
 
 #### Measurement errors
 
