@@ -8,10 +8,10 @@ weight: 1
 
 > Scientific
 
-- Alexandre Disser, <alexandre.disser@cnrs.fr>
+- Alexandre Disser, CR, <alexandre.disser@cnrs.fr>
 
 ---
 
 > IT
 
-- Thomas Huet, <thomas.huet@cnrs.fr>
+- Thomas Huet, IR, <thomas.huet@cnrs.fr>
